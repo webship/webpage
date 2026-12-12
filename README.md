@@ -17,3 +17,7 @@ Helps site builder to structure web pages in the site.
   content, people, who's new and who's online), the large and thumbnail image
   styles and the compact user view mode.
 - Webform and Webform UI, with a contact webform at `/form/contact`.
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
