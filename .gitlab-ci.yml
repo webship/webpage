@@ -192,8 +192,3 @@ composer (next major):
 phpunit:
   variables:
     _PHPUNIT_EXTRA: "--suppress-deprecations"
-
-composer:
-  variables:
-    # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
-    _LENIENT_ALLOW_LIST: "field_group,display_builder,webform"
