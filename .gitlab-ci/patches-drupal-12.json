@@ -1,0 +1,24 @@
+{
+  "patches": {
+    "drupal/field_group": {
+      "Issue #3598196: Automated Drupal 12 compatibility fixes for field_group 4.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/field_group--2026-10-01--3598196--info-yml.patch",
+      "Issue #3489669: Replace annotations with php attributes (re-rolled for 4.1.0)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/field_group--2026-12-13--3489669--mr-137--4-1-0.patch",
+      "Issue #3598196: Automated Drupal 12 compatibility fixes for field_group 4.x-dev (RequirementSeverity)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/field_group--2026-10-01--3598196--mr-134--requirements.patch"
+    },
+    "drupal/display_builder": {
+      "Issue #3620792: D12: htmx4 compatibility (core_version_requirement only, re-rolled for 1.0.0-beta10)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-11-18--3620792--mr-460--1-0-0-beta10.patch"
+    },
+    "drupal/webform": {
+      "Issue #3537358: Support PHP attributes for plugin definitions and convert Webform's own plugins (re-rolled for 6.3.2)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-12-13--3537358--mr-659--6-3-2.patch",
+      "Issue #3585813: Replace calls to deprecated method get() of class Symfony\\Component\\HttpFoundation\\Request (re-rolled for 6.3.2)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-12-13--3585813--mr-862--6-3-2.patch",
+      "Issue #3614713: Support CacheableMetadata parameter for entity operations": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-01--3614713--mr-909.patch",
+      "Issue #3617732: Requirements hook needs #[LegacyRequirementsHook] attribute (with RequirementSeverity, re-rolled for 6.3.2)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-12-13--3617732--mr-927-requirements--6-3-2.patch",
+      "Issue #3618362: Align definitions of getSortedDefinitions and getGroupedDefinitions with core": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-01--3618362--mr-928.patch",
+      "Issue #3618665: webform_submission.exporter injects plugin.manager.archiver, which Drupal 12 removes": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-01--3618665--mr-929.patch",
+      "Issue #3618674: The removed $entity->original magic property is still used in five places, breaking Drupal 12": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-01--3618674--mr-930.patch",
+      "Issue #3618889: Drupal 12 removes theme hook includes, so webform's preprocess functions never run and a webform renders empty": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-01--3618889--mr-932.patch",
+      "Issue #3603992: Automated Drupal 12 compatibility fixes for webform 6.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-04--3603992--info-yml.patch",
+      "Issue #3603992: Automated Drupal 12 compatibility fixes for webform 6.x-dev (massageFormValues return type)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-04--3603992--massage-form-values.patch"
+    }
+  }
+}
