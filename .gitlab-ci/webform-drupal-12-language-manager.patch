@@ -1,0 +1,17 @@
+diff --git a/src/WebformEntityStorage.php b/src/WebformEntityStorage.php
+index 94a9be6..19013ba 100644
+--- a/src/WebformEntityStorage.php
++++ b/src/WebformEntityStorage.php
+@@ -49,12 +49,6 @@ class WebformEntityStorage extends ConfigEntityStorage implements WebformEntityS
+    */
+   protected $cacheBackend;
+ 
+-  /**
+-   * The language manager.
+-   *
+-   * @var \Drupal\Core\Language\LanguageManagerInterface
+-   */
+-  protected $languageManager;
+ 
+   /**
+    * Associative array container total results for all webforms.

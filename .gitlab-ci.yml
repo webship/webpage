@@ -197,5 +197,5 @@ composer:
   variables:
     # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
     _LENIENT_ALLOW_LIST: "field_group,display_builder,webform"
-    # The Drupal 12 info patches of webship/patches for those modules (see .gitlab-ci/).
+    # The Drupal 12 patches of webship/patches for those modules, plus one for Webform (see .gitlab-ci/).
     _COMPOSER_PATCHES_FILE: "patches-drupal-12.json"
