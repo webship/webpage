@@ -6,7 +6,8 @@
       "Issue #3598196: Automated Drupal 12 compatibility fixes for field_group 4.x-dev (RequirementSeverity)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/field_group--2026-10-01--3598196--mr-134--requirements.patch"
     },
     "drupal/display_builder": {
-      "Issue #3620792: D12: htmx4 compatibility (core_version_requirement only, re-rolled for 1.0.0-beta10)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-11-18--3620792--mr-460--1-0-0-beta10.patch"
+      "Issue #3620792: D12: htmx4 compatibility (core_version_requirement only, re-rolled for 1.0.0-beta10)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-11-18--3620792--mr-460--1-0-0-beta10.patch",
+      "Issue #3645812: removed Htmx::prompt()/ext() and user_role_change_permissions(), library dependencies (from 1.0.x, unreleased), for 1.0.0-beta10": ".gitlab-ci/display_builder-3645812-drupal-12.patch"
     },
     "drupal/webform": {
       "Issue #3537358: Support PHP attributes for plugin definitions and convert Webform's own plugins (re-rolled for 6.3.2)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-12-13--3537358--mr-659--6-3-2.patch",
@@ -20,6 +21,9 @@
       "Issue #3603992: Automated Drupal 12 compatibility fixes for webform 6.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-04--3603992--info-yml.patch",
       "Issue #3603992: Automated Drupal 12 compatibility fixes for webform 6.x-dev (massageFormValues return type)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-10-04--3603992--massage-form-values.patch",
       "Drupal 12: ConfigEntityStorage types $languageManager; WebformEntityStorage must not redeclare it untyped (6.3.2)": ".gitlab-ci/webform-drupal-12-language-manager.patch"
+    },
+    "drupal/ui_patterns": {
+      "Issue #3588936: Drupal 12 compatibility and Symfony Constraint API (re-rolled for 2.0.23)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ui_patterns--2026-11-07--3588936--constraints--2-0-23.patch"
     }
   }
 }

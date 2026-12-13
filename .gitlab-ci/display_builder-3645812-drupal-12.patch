@@ -1,0 +1,140 @@
+diff --git a/display_builder.libraries.yml b/display_builder.libraries.yml
+index 363e86ad..f34066b1 100644
+--- a/display_builder.libraries.yml
++++ b/display_builder.libraries.yml
+@@ -16,11 +16,15 @@ _htmx_sse_cdn:
+       attributes:
+         # integrity: 'sha384-Y4gc0CK6Kg+hmulDc6rZPJu0tqvk7EWlih0Oh+2OkAi1ZDlCbBDCQEE2uVk472Ky'
+         crossorigin: anonymous
++  dependencies:
++    - core/htmx
+ 
+ _htmx_sse_local:
+   js:
+     /libraries/htmx-ext-sse/node_modules/htmx-ext-sse/dist/sse.min.js:
+       minified: true
++  dependencies:
++    - core/htmx
+ 
+ shoelace:
+   remote: https://shoelace.style/
+@@ -78,6 +82,8 @@ _shoelace_local:
+ local_storage_manager:
+   js:
+     ./assets/js/localStorageManager.js: {}
++  dependencies:
++    - core/drupal
+ 
+ # Shared htmx:afterRequest path classifier.
+ # @see assets/js/instances.js
+@@ -94,6 +100,10 @@ viewport_switcher:
+       ./assets/css/viewport_switcher.css: {}
+   js:
+     ./assets/js/viewport_switcher.js: {}
++  dependencies:
++    - core/drupal
++    - core/once
++    - display_builder/local_storage_manager
+ 
+ # The Preview island's placeholder markers. Attached by the island itself, and
+ # only when it actually emitted one, because this has to load inside the
+@@ -116,6 +126,10 @@ scaffold_options:
+ expand:
+   js:
+     ./assets/js/expand.js: {}
++  dependencies:
++    - core/drupal
++    - core/once
++    - display_builder/local_storage_manager
+ 
+ # The history island's logs dropdown, pinned open across island rebuilds.
+ # @see \Drupal\display_builder\Plugin\display_builder\Island\HistoryButtons
+diff --git a/display_builder.post_update.php b/display_builder.post_update.php
+index afdf46e3..00086c5e 100644
+--- a/display_builder.post_update.php
++++ b/display_builder.post_update.php
+@@ -200,7 +200,7 @@ function display_builder_post_update_remove_pattern_preset_weight(): void {
+   $config_factory = Drupal::configFactory();
+ 
+   foreach ($config_factory->listAll('display_builder.pattern_preset.') as $name) {
+-    $config_factory->getEditable($name)->clear('weight')->save(TRUE);
++    $config_factory->getEditable($name)->clear('weight')->save();
+   }
+ }
+ 
+diff --git a/src/ComponentLibraryDefinitions.php b/src/ComponentLibraryDefinitions.php
+index 6c35fcb1..1e8039d9 100644
+--- a/src/ComponentLibraryDefinitions.php
++++ b/src/ComponentLibraryDefinitions.php
+@@ -280,10 +280,10 @@ class ComponentLibraryDefinitions {
+     // - array has items, minItems, maxItems, uniqueItems...
+     // - object has properties...
+     // - number and integer have multipleOf, minimum, maximum...
+-    // There is this weird mechanism in SDC adding the object type to all
+-    // props. We need to deal with that until we remove it.
++    // Before Drupal 11.5, SDC added the object type to all props, so the type
++    // is a string or an array.
+     // @see \Drupal\Core\Theme\Component\ComponentMetadata::parseSchemaInfo()
+-    if ($prop['type'] === 'boolean' || empty(\array_diff($prop['type'], ['object', 'boolean']))) {
++    if (empty(\array_diff((array) $prop['type'], ['object', 'boolean']))) {
+       return FALSE;
+     }
+ 
+diff --git a/src/Form/ProfileForm.php b/src/Form/ProfileForm.php
+index 8bed0894..5d25023e 100644
+--- a/src/Form/ProfileForm.php
++++ b/src/Form/ProfileForm.php
+@@ -167,8 +167,14 @@ final class ProfileForm extends EntityForm {
+     $entity = $this->entity;
+ 
+     if ($permission = $entity->getPermissionName()) {
++      $role_storage = $this->entityTypeManager->getStorage('user_role');
+       foreach ($form_state->getValue('roles') ?? [] as $rid => $enabled) {
+-        \user_role_change_permissions($rid, [$permission => $enabled]);
++        /** @var \Drupal\user\RoleInterface|null $role */
++        $role = $role_storage->loadOverrideFree($rid);
++        if ($role) {
++          $enabled ? $role->grantPermission($permission) : $role->revokePermission($permission);
++          $role->save();
++        }
+       }
+     }
+ 
+diff --git a/src/HtmxEvents.php b/src/HtmxEvents.php
+index 533a6263..6f56c50b 100644
+--- a/src/HtmxEvents.php
++++ b/src/HtmxEvents.php
+@@ -74,8 +74,9 @@ class HtmxEvents {
+     );
+ 
+     $htmx = DisplayBuilderHtmx::request('post', $url, self::HTMX_REQUEST);
+-    $htmx->prompt((string) $prompt);
+     $htmx->applyTo($build);
++    // Htmx::prompt() is deprecated for HTMX 4, core 11.x still ships HTMX 2.
++    $build['#attributes']['data-hx-prompt'] = (string) $prompt;
+ 
+     return $build;
+   }
+diff --git a/src/ProfileViewBuilder.php b/src/ProfileViewBuilder.php
+index 6a2372d8..d9482107 100644
+--- a/src/ProfileViewBuilder.php
++++ b/src/ProfileViewBuilder.php
+@@ -11,7 +11,6 @@ use Drupal\Core\Entity\EntityRepositoryInterface;
+ use Drupal\Core\Entity\EntityTypeInterface;
+ use Drupal\Core\Entity\EntityTypeManagerInterface;
+ use Drupal\Core\Entity\EntityViewBuilder;
+-use Drupal\Core\Htmx\Htmx;
+ use Drupal\Core\Language\LanguageManagerInterface;
+ use Drupal\Core\Security\TrustedCallbackInterface;
+ use Drupal\Core\Theme\Registry;
+@@ -145,7 +144,9 @@ class ProfileViewBuilder extends EntityViewBuilder implements TrustedCallbackInt
+       'display_builder.api_sse',
+       ['display_builder_instance' => (string) $builder->id()],
+     )->toString();
+-    (new Htmx())->ext('sse')->applyTo($build);
++    // Htmx::ext() is deprecated for HTMX 4, core 11.x still ships HTMX 2.
++    $build['#attributes']['data-hx-ext'] = 'sse';
++    $build['#attached']['library'][] = 'core/drupal.htmx';
+     $build['#attached']['library'][] = 'display_builder/htmx_sse';
+ 
+     return $build;
