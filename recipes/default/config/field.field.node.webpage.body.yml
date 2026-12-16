@@ -6,6 +6,7 @@ dependencies:
     - node.type.webpage
   module:
     - text
+    - text_with_summary
 id: node.webpage.body
 field_name: body
 entity_type: node

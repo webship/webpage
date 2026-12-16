@@ -5,6 +5,7 @@ install:
   - node
   - path
   - text
+  - text_with_summary
   - user
   - block
   - block_content

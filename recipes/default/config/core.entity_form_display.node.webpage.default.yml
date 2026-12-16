@@ -10,6 +10,7 @@ dependencies:
     - layout_discovery
     - path
     - text
+    - text_with_summary
 third_party_settings:
   field_layout:
     id: layout_onecol
