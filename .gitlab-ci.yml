@@ -109,6 +109,11 @@ stylelint:
         -y
     # ── Module install ──────────────────────────────────────────────────────
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT en webpage -y
+    # Drupal 11.5's Standard profile uses the Default Admin theme everywhere;
+    # these tests were written for Olivero and Claro (Drupal 11.4's Standard).
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT theme:install olivero claro -y
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:set system.theme default olivero -y
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:set system.theme admin claro -y
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT cache:rebuild
     # Per-role test users are provisioned by the first scenario in the suite
     # (01-01-01-admin-login.feature, "Webmaster can log in and provision
