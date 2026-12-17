@@ -3,7 +3,6 @@ status: true
 dependencies:
   module:
     - node
-    - text
     - text_with_summary
 id: node.body
 field_name: body
