@@ -5,8 +5,8 @@
       "Issue #3489669: Replace annotations with php attributes (re-rolled for 4.1.0)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/field_group--2026-12-13--3489669--mr-137--4-1-0.patch",
       "Issue #3598196: Automated Drupal 12 compatibility fixes for field_group 4.x-dev (RequirementSeverity)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/field_group--2026-10-01--3598196--mr-134--requirements.patch"
     },
-    "drupal/display_builder": {
-      "Issue #3620792: D12: htmx4 compatibility (core_version_requirement only, re-rolled for 1.0.0-beta12)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-12-16--3620792--mr-460--1-0-0-beta12.patch"
+    "drupal/smart_trim": {
+      "Issue #3594018: Token filter causing next-major to fail (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/smart_trim--2026-10-01--3594018--info-yml.patch"
     },
     "drupal/webform": {
       "Issue #3537358: Support PHP attributes for plugin definitions and convert Webform's own plugins (re-rolled for 6.3.2)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-12-13--3537358--mr-659--6-3-2.patch",

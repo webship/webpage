@@ -14,11 +14,8 @@ variables:
   OPT_IN_TEST_PREVIOUS_MINOR: 0
   OPT_IN_TEST_NEXT_MAJOR: 0
   OPT_IN_TEST_MAX_PHP: 1
-  # Build and test with Drupal 12 and PHP 8.5: the project requires Drupal ^12.
-  DRUPAL_CORE: "^12"
-  # The CI templates give the composer job their stable core (11.5); _TARGET_CORE wins.
-  _TARGET_CORE: "^12"
-  _TARGET_PHP: "8.5"
+  # Build and test with Drupal 12 (set in the composer job below) and PHP 8.6: the project requires Drupal ^12.
+  _TARGET_PHP: "8.6"
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
 
 .composer-base:
@@ -195,7 +192,9 @@ phpunit:
 
 composer:
   variables:
+    # The CI templates give the composer job their stable core (11.5): build Drupal 12.
+    DRUPAL_CORE: "^12"
     # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
-    _LENIENT_ALLOW_LIST: "field_group,display_builder,webform"
+    _LENIENT_ALLOW_LIST: "field_group,smart_trim,webform"
     # The Drupal 12 patches of webship/patches for those modules (see .gitlab-ci/).
     _COMPOSER_PATCHES_FILE: "patches-drupal-12.json"
