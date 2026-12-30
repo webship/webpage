@@ -194,7 +194,6 @@ composer:
   variables:
     # The CI templates give the composer job their stable core (11.5): build Drupal 12.
     DRUPAL_CORE: "^12"
-    # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
+    # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in;
+    # webship/patches (require-dev) patches them, as on Webship sites.
     _LENIENT_ALLOW_LIST: "field_group,smart_trim,webform"
-    # The Drupal 12 patches of webship/patches for those modules (see .gitlab-ci/).
-    _COMPOSER_PATCHES_FILE: "patches-drupal-12.json"
